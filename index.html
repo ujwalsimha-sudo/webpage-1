@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Productivity Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Student Productivity Dashboard</h1>
+        <p id="date"></p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <p id="totalTasks">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed</h3>
+            <p id="completedTasks">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <p id="pendingTasks">0</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard">
+
+        <h2>Daily Progress</h2>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p id="progressText">0% Completed</p>
+
+        <div class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <div class="quote">
+        <h3>Motivational Quote</h3>
+        <p>"Success is the sum of small efforts repeated day after day."</p>
+    </div>
+
+    <div class="footer">
+        <p>Created by Student | HTML • CSS • JavaScript Project</p>
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("date").innerHTML =
+"Today: " + new Date().toDateString();
+
+let totalTasks = 0;
+let completedTasks = 0;
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+
+    if (input.value.trim() === "")
+        return;
+
+    totalTasks++;
+
+    let li = document.createElement("li");
+
+    let taskText = document.createElement("span");
+    taskText.textContent = input.value;
+
+    let buttons = document.createElement("div");
+    buttons.classList.add("buttons");
+
+    let completeBtn = document.createElement("button");
+    completeBtn.innerHTML = "✓";
+    completeBtn.classList.add("complete-btn");
+
+    completeBtn.onclick = function () {
+        if (!taskText.classList.contains("completed")) {
+            taskText.classList.add("completed");
+            completedTasks++;
+            updateDashboard();
+        }
+    };
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerHTML = "🗑";
+    deleteBtn.classList.add("delete-btn");
+
+    deleteBtn.onclick = function () {
+
+        if (taskText.classList.contains("completed")) {
+            completedTasks--;
+        }
+
+        totalTasks--;
+        li.remove();
+        updateDashboard();
+    };
+
+    buttons.appendChild(completeBtn);
+    buttons.appendChild(deleteBtn);
+
+    li.appendChild(taskText);
+    li.appendChild(buttons);
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+
+    updateDashboard();
+}
+
+function updateDashboard() {
+
+    let percentage =
+        totalTasks === 0
+            ? 0
+            : Math.round((completedTasks / totalTasks) * 100);
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").innerHTML =
+        percentage + "% Completed";
+
+    document.getElementById("totalTasks").innerHTML =
+        totalTasks;
+
+    document.getElementById("completedTasks").innerHTML =
+        completedTasks;
+
+    document.getElementById("pendingTasks").innerHTML =
+        totalTasks - completedTasks;
+}
+
+</script>
+
+</body>
+</html>
